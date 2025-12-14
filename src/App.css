@@ -1,38 +1,201 @@
-.App {
+/* =========================
+MINIMALIST • AESTHETIC UI
+Soft • Calm • Easy on eyes
+========================= */
+
+/* -------- Base -------- */
+body,
+html,
+#root {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  color: #2f2f2f;
+
+  /* Subtle background image with soft white overlay */
+  background: linear-gradient(
+      rgba(253, 253, 253, 0.85),
+      rgba(253, 253, 253, 0.85)
+    ),
+    url("https://camarasfrigorificas.com/wp-content/uploads/2021/09/oirealtor-noticias-inmobiliarias-presupuestos-generales-del-estado-economia-1024x576.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* -------- Navbar -------- */
+.app-navbar {
+  background: rgba(85, 68, 58, 0.92); /* soft indigo */
+  backdrop-filter: blur(6px);
+  padding: 0.75rem 1.5rem;
+  border-bottom: 1px solid #c7d2fe;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.brand-text {
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: #1e3a8a;
+}
+
+.nav-link-custom {
+  color: #374151;
+}
+
+.nav-link-custom:hover {
+  color: #5b6cff;
+}
+/* -------- Buttons -------- */
+.add-expense-btn {
+  background: #5b6cff; /* calm indigo */
+  border: none;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.55rem 1.4rem;
+  box-shadow: 0 6px 14px rgba(91, 108, 255, 0.25);
+  transition: all 0.25s ease;
+}
+
+.add-expense-btn:hover {
+  background: #4f5de0;
+  transform: translateY(-1px);
+}
+
+.add-expense-btn:active {
+  transform: scale(0.97);
+}
+
+/* -------- Calendar -------- */
+.react-calendar {
+  width: 100% !important;
+  min-height: 450px;
+  border: none;
+  border-radius: 14px;
+  padding: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
+}
+
+.react-calendar__tile {
+  height: 68px !important;
+  border-radius: 10px;
+  background: #f9fafb;
+  color: #374151;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.react-calendar__tile:hover {
+  background: #eef2ff; /* very soft indigo */
+  transform: translateY(-1px);
+}
+
+/* Today */
+.react-calendar__tile--now {
+  background: #e0e7ff !important;
+  color: #1e3a8a !important;
+  font-weight: 700;
+}
+
+/* Selected */
+.react-calendar__tile--active {
+  background: #5b6cff !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+.react-calendar__month-view__weekdays {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #6b7280;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.calendar-expense-total {
+  font-size: 0.7rem;
+  color: #6b7280;
+  margin-top: 3px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* -------- Expense List -------- */
+.expenses-container {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.06);
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.expense-item {
+  background: #f9fafb;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.expense-item:hover {
+  background: #f3f4f6;
+  transform: translateY(-1px);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* -------- Delete Button -------- */
+button.btn-outline-danger {
+  border: 1px solid #e5e7eb;
+  color: #ef4444;
+  background: transparent;
+}
+
+button.btn-outline-danger:hover {
+  background: #fee2e2;
+  border-color: #fecaca;
+}
+
+/* -------- Pagination -------- */
+.expense-pagination button {
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: 500;
+  margin: 5px;
+  transition: all 0.2s ease;
+}
+
+.expense-pagination button:hover {
+  background: #eef2ff;
+  border-color: #c7d2fe;
+}
+
+/* -------- Responsive -------- */
+@media (max-width: 768px) {
+  .add-expense-btn {
+    width: 100%;
+    margin-top: 10px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .expense-pagination {
+    flex-direction: column;
+  }
+
+  .expense-pagination button {
+    width: 100%;
+    margin: 5px 0;
   }
 }
